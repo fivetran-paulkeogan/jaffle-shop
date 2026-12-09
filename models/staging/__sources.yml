@@ -2,7 +2,7 @@ version: 2
 
 sources:
   - name: ecom
-    database: PAULK_LAKE_DB
+    database: proxy_current
     schema: paulk_docker_public
 
     description: E-commerce data for the Jaffle Shop

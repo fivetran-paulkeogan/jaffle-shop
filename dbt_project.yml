@@ -30,6 +30,8 @@ seeds:
 models:
   jaffle_shop:
     staging:
-      +materialized: view
+      +materialized: table
+      +adapter: lakecompute
     marts:
       +materialized: table
+      +adapter: lakecompute
