@@ -14,19 +14,26 @@ unit_tests:
     model: stg_locations
     given:
       - input: source('ecom', 'raw_stores')
-        rows:
-          - {
-              id: 1,
-              name: "Vice City",
-              tax_rate: 0.2,
-              opened_at: "2016-09-01T00:00:00",
-            }
-          - {
-              id: 2,
-              name: "San Andreas",
-              tax_rate: 0.1,
-              opened_at: "2079-10-27T23:59:59.9999",
-            }
+        format: sql
+        rows: |
+          select
+            null::varchar as ctid_fivetran_id,
+            '1'::varchar as id,
+            'Vice City'::varchar as name,
+            '2016-09-01T00:00:00'::timestamp_ntz as opened_at,
+            0.2::number(4,4) as tax_rate,
+            null::boolean as _fivetran_deleted,
+            null::timestamp_ltz as _fivetran_synced
+          union all
+          select
+            null::varchar,
+            '2'::varchar,
+            'San Andreas'::varchar,
+            '2079-10-27T23:59:59.9999'::timestamp_ntz,
+            0.1::number(4,4),
+            null::boolean,
+            null::timestamp_ltz
+
     expect:
       rows:
         - {

@@ -2,7 +2,9 @@ version: 2
 
 sources:
   - name: ecom
-    schema: raw
+    database: PAULK_LAKE_DB
+    schema: paulk_docker_public
+
     description: E-commerce data for the Jaffle Shop
     tables:
       - name: raw_customers
